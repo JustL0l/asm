@@ -12,14 +12,11 @@ main proc
 for_start:
     cmp i, 8
     jnl for_end
-
     movzx rsi, i
     mov edx, [rbx+rsi*4]
     cmp edx, 0
-    jl if_2
-    jmp inc_i
+    jge inc_i
 
-if_2:
     mov ecx, eax
     mov eax, edx
     cdq
@@ -30,7 +27,8 @@ if_2:
     jmp inc_i
 
 mult:
-    imul eax, dword ptr [rbx+rsi*4]
+    mov ecx, [rbx+rsi*4]
+    imul ecx
 
 inc_i:
     inc i
