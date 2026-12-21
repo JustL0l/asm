@@ -1,8 +1,8 @@
 .data
-    b dd 8
-    d dd 12
     a dd 16
+    b dd 8
     c dd 16
+    d dd 12
 .data?
     t dd ?
 .code
