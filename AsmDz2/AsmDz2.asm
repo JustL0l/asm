@@ -4,23 +4,23 @@
 .code
 main proc
 
-begin_if:
     mov eax, a
     cmp eax, b
-    je do_if
-    jg end_if
+    je equal_case
+    jg greater_case
 
+less_case:
     mov eax, a
     sub eax, b
     cdq
     idiv b
     ret
 
-do_if:
+equal_case:
     mov eax, -271
     ret
 
-end_if:
+greater_case:
     mov eax, b
     cdq
     idiv a
